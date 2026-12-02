@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Operator Presensi Desa Mangliawan</title>
+<meta name="description" content="Input presensi jamaah Desa Mangliawan untuk operator kelompok.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Operator Presensi Desa Mangliawan">
+<meta property="og:description" content="Input presensi jamaah Desa Mangliawan untuk operator kelompok.">
+<meta name="theme-color" content="#385158">
+<style>
+  html,body{margin:0;height:100%;background:#eef2f3;overflow:hidden}
+  iframe{border:0;width:100%;height:100%;display:block}
+  #muat{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;
+    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#385158;font-size:16px;font-weight:600;pointer-events:none}
+  #muat i{width:34px;height:34px;border:4px solid #cfdcdf;border-top-color:#4e6f78;border-radius:50%;animation:p .8s linear infinite}
+  @keyframes p{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="muat"><i></i>Memuat aplikasi…</div>
+<iframe id="app" title="Operator Presensi Desa Mangliawan" allow="clipboard-write; camera; fullscreen"></iframe>
+<noscript><p style="padding:20px;font-family:sans-serif">Buka aplikasi: <a href="https://script.google.com/macros/s/AKfycby-CTc3XyYi8hqz4Do1Vqgk2AbpGGTsU4SwwzZSzdv7OIDe420IsO_YA29QCg6R8sru/exec?mode=operator">klik di sini</a></p></noscript>
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycby-CTc3XyYi8hqz4Do1Vqgk2AbpGGTsU4SwwzZSzdv7OIDe420IsO_YA29QCg6R8sru/exec';
+  var PAKSA_MODE = 'operator';
+  var q = new URLSearchParams(location.search), p = new URLSearchParams();
+  // Teruskan parameter yang dipakai aplikasi: mode, s (token link sesi), geser/kiri (penyesuaian iPhone)
+  var aturan = { mode: /^(operator|hp|laptop)$/, s: /^[A-Za-z0-9_-]{1,200}$/, geser: /^-?[0-9]{1,3}$/, kiri: /^-?[0-9]{1,3}$/ };
+  Object.keys(aturan).forEach(function (k) { var v = q.get(k); if (v && aturan[k].test(v)) p.set(k, v); });
+  if (PAKSA_MODE) p.set('mode', PAKSA_MODE);
+  var f = document.getElementById('app');
+  f.onload = function () { document.getElementById('muat').style.display = 'none'; };
+  f.src = APP + (p.toString() ? '?' + p.toString() : '');
+</script>
+</body>
+</html>
